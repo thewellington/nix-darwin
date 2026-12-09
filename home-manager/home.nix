@@ -62,6 +62,14 @@
   };
   programs.discord.enable = true;
 
+  # Only manage gpg.conf — keep using MacGPG2 (/usr/local/bin/gpg) for the agent
+  # and YubiKey. programs.gpg.enable would pull nixpkgs gnupg onto PATH.
+  home.file.".gnupg/gpg.conf".text = ''
+    auto-key-retrieve
+    no-emit-version
+    default-key 1C1152E3876FC549385EEE6BEC825C914F9FC214
+  '';
+
   programs.git = {
     enable = true;
     lfs.enable = true;
