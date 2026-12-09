@@ -58,13 +58,19 @@
   # if you don't want to manage your shell through Home Manager.
   home.sessionVariables = {
     # EDITOR = "emacs";
-
+    # GPG_TTY must be set per-shell via $(tty); see programs.zsh.initContent.
   };
   programs.discord.enable = true;
 
   programs.git = {
     enable = true;
     lfs.enable = true;
+    # YubiKey-backed OpenPGP key (Ed25519 signing subkey C8B3521270F4173D).
+    # Applies to every existing clone and every new repo — no per-repo setup.
+    signing = {
+      key = "1C1152E3876FC549385EEE6BEC825C914F9FC214";
+      signByDefault = true;
+    };
     settings = {
       user.name = "thewellington";
       user.email = "thewellington@gmail.com";
@@ -79,6 +85,9 @@
         "osxkeychain"
       ];
       include.path = "/Users/thewellington/.netlify/helper/git-config";
+      # MacGPG2; keep absolute so GUI git clients find the same binary.
+      gpg.program = "/usr/local/bin/gpg";
+      tag.gpgSign = true;
     };
   };
 
@@ -188,6 +197,8 @@
       # Example: directories bold cyan — edit the string to taste (see `man ls`, LSCOLORS)
       # export LSCOLORS=cxfxcxdxbxegedabagacad
       export LSCOLORS=exfxcxdxbxegedabagacad
+      # Required so gpg-agent can prompt (pinentry) when signing commits.
+      export GPG_TTY=$(tty)
 
       # STARSHIP
       eval "$(starship init zsh)"

@@ -20,6 +20,8 @@
     exiftool
     gh
     gpp # resume
+    # OpenPGP key linting used in the YubiKey/GPG workflow (hokey)
+    haskellPackages.hopenpgp-tools
     mas # required by homebrew to install mas items
     mkalias
     multimarkdown
@@ -27,6 +29,9 @@
     nmap
     pandoc # resume
     vim #required for nix
+    # YubiKey CLI: ykman (modern; replaces deprecated yubikey-personalization)
+    yubikey-manager
+    yubico-piv-tool
 
 
   ];

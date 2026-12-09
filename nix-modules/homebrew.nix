@@ -49,7 +49,8 @@
       "Archiver 4" = 1556026599;
       "Boop" = 1518425043;
       "Brother P-touch Editor" = 1453365242;
-      "Canary Mail" = 1236045954;
+      # Temporarily skipped: App Store 502 on upgrade; app already installed (5.30.1).
+      # "Canary Mail" = 1236045954;
       "Cheatsheet" = 1468213484;
       "Cursor Pro" = 1447043133;
       "Dashlane" = 517914548;
